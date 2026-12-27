@@ -13,7 +13,7 @@ The Android app is a thin, offline-first WebView host around the bundled game. I
 2. Run `npm run release:prepare` from the repository root.
 3. Open this `android/` directory in Android Studio or run `(cd android && ./gradlew assembleDebug --no-daemon)`.
 
-The repository commits the Gradle 8.9 wrapper and distribution checksum. Use the wrapper
+The repository commits the Gradle 9.9.4 wrapper and distribution checksum. Use the wrapper
 for every local and CI build so the Gradle version is consistent.
 
 The launcher uses the final Orebit icon at `app/src/main/res/drawable-nodpi/orebit_icon.png`. The full icon export set and store screenshots live under `../branding/exports/`.

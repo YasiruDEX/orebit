@@ -77,7 +77,7 @@ npm run release:prepare
 (cd android && ./gradlew assembleDebug --no-daemon)
 ```
 
-Android Studio can import the `android/` project after the preparation step. The committed Gradle wrapper keeps local and CI builds on Gradle 8.9. Release signing values and production service identifiers are supplied through Gradle properties or CI secrets and are never committed.
+Android Studio can import the `android/` project after the preparation step. The committed Gradle wrapper keeps local and CI builds on Gradle 9.9.4. Release signing values and production service identifiers are supplied through Gradle properties or CI secrets and are never committed.
 
 ## Command reference
 

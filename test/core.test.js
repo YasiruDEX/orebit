@@ -44,6 +44,26 @@ test('load rejects malformed and unsafe progress while retaining valid fields', 
   assert.equal(Core.load('{bad json').planet, 1);
 });
 
+test('load rejects values that would overflow economy or upgrade calculations', () => {
+  const state = Core.load({
+    coins: Number.MAX_VALUE,
+    planet: Number.MAX_VALUE,
+    best: Number.MAX_VALUE,
+    rate: Number.MAX_VALUE,
+    buy: 1e100,
+    slots: [{ w: 0, l: 1e100 }],
+  });
+
+  assert.equal(state.coins, 0);
+  assert.equal(state.planet, 1);
+  assert.equal(state.best, 1);
+  assert.equal(state.rate, 0);
+  assert.equal(state.buy, 1);
+  assert.deepEqual(state.slots[0], { w: 0, l: 1 });
+  assert.ok(Number.isFinite(Core.planetHp(state.planet)));
+  assert.ok(Number.isFinite(Core.create(state).dps()));
+});
+
 test('economy curves stay finite and boss planets have bonuses', () => {
   for (const n of [1, 10, 300, 3_000, 1_000_000, 1_000_000_000]) {
     assert.ok(Number.isFinite(Core.planetHp(n)));

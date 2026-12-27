@@ -13,7 +13,7 @@ npm run release:prepare
 (cd android && ./gradlew bundleRelease --no-daemon)
 ```
 
-Use Java 17 and Android SDK API 35. The committed wrapper supplies Gradle 8.9. Configure
+Use Java 17 and Android SDK API 35. The committed wrapper supplies Gradle 9.9.4. Configure
 release signing through private Gradle properties or the CI secrets below. Never commit a
 keystore.
 

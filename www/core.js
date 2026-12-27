@@ -7,6 +7,12 @@
 const Core = (() => {
   const CELL = 18, HOVER = 118, HULL = 40, SECTORS = 8, SLOTS = 8, TAU = Math.PI * 2;
   const WARP_AT = 25, OFFLINE_CAP = 8 * 3600, OFFLINE_RATE = 0.5;
+  // Save limits keep untrusted local progress inside the finite range of every economy curve.
+  const MAX_PLANET = 1_000_000_000, MAX_LEVEL = 5_000, MAX_CURRENCY = 1e300;
+  const SAVE_LIMITS = {
+    coins: MAX_CURRENCY, planet: MAX_PLANET, best: MAX_PLANET, engine: MAX_CURRENCY,
+    dark: 1e100, warps: 1_000_000_000, rate: MAX_CURRENCY, last: 8.64e15,
+  };
 
   // hits = rough number of blocks one shot damages, used only for the power readout
   const WEAPONS = [
@@ -41,14 +47,19 @@ const Core = (() => {
     try {
       const o = typeof raw === 'string' ? JSON.parse(raw) : raw;
       if (!o || typeof o !== 'object') return s;
-      for (const k of ['coins', 'planet', 'best', 'engine', 'dark', 'warps', 'rate', 'last', 'buy'])
-        if (Number.isFinite(o[k]) && o[k] >= 0) s[k] = o[k];
-      s.planet = Math.max(1, Math.floor(s.planet)); s.best = Math.max(s.planet, s.best);
+      for (const [k, max] of Object.entries(SAVE_LIMITS))
+        if (Number.isFinite(o[k]) && o[k] >= 0 && o[k] <= max) s[k] = o[k];
+      if ([0, 1, 10].includes(o.buy)) s.buy = o.buy;
+      if (s.planet > MAX_PLANET) s.planet = 1;
+      if (s.best > MAX_PLANET) s.best = s.planet;
+      s.planet = Math.max(1, Math.floor(s.planet)); s.best = Math.max(s.planet, Math.floor(s.best));
       s.engine = Math.min(ENGINE_MAX, Math.floor(s.engine));
       s.mute = !!o.mute;
       if (Array.isArray(o.slots)) s.slots = s.slots.map((d, i) => {
         const q = o.slots[i];
-        return q && WEAPONS[q.w] && q.l >= 1 ? { w: q.w, l: Math.floor(q.l) } : d;
+        const level = q && Number.isFinite(q.l) ? Math.floor(q.l) : 0;
+        return q && Number.isInteger(q.w) && WEAPONS[q.w] && level >= 1 && level <= MAX_LEVEL
+          ? { w: q.w, l: level } : d;
       });
     } catch (e) { /* unreadable save: start fresh */ }
     return s;
@@ -368,6 +379,6 @@ const Core = (() => {
     G.setPlanet(state.planet);
     return G;
   }
-  return { CELL, SLOTS, SECTORS, WEAPONS, WARP_AT, ENGINE_MAX, create, load, newState, levelCost, weaponCost, engineCost, warpGain, isBoss, planetHp, planetCoins, makePlanet, wrap, clamp };
+  return { CELL, SLOTS, SECTORS, WEAPONS, WARP_AT, ENGINE_MAX, MAX_PLANET, MAX_LEVEL, create, load, newState, levelCost, weaponCost, engineCost, warpGain, isBoss, planetHp, planetCoins, makePlanet, wrap, clamp };
 })();
 if (typeof module !== 'undefined') module.exports = Core;
