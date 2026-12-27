@@ -1,9 +1,11 @@
 # Orebit gameplay screenshots
 
-The `store/` directory contains the final screenshots captured from the built Orebit app.
+This directory contains the clean gameplay exports used for the README, project documentation, and store preparation.
 
-- `orebit-gameplay-01.png` shows the main drilling loop.
-- `orebit-drill-tools-02.png` shows the drill-tool loadout screen.
-- `orebit-warp-03.png` shows the progression and warp screen.
+- `landscape/orebit-gameplay-01.png` shows the main drilling loop.
+- `landscape/orebit-drill-tools-02.png` shows the drill-tool loadout screen.
+- `landscape/orebit-warp-03.png` shows progression and the Warp screen.
+- `portrait/` contains portrait versions of the same scenes.
+- `store/` contains selected store-layout exports.
 
-The `store/` images are 1920 by 1204 PNGs with the browser chrome removed. The other directories are intermediate crops retained for layout experimentation.
+All public screenshots should show the game surface only. Keep editor, browser, and chat windows out of exported assets.

@@ -12,9 +12,10 @@
     "check": "node tools/check.js",
     "build": "node tools/build.js",
     "validate": "node tools/validate.js",
+    "test:unit": "node --test test/*.test.js",
     "doctor": "node tools/doctor.js",
     "sync:android": "node tools/sync-android.js",
-    "test": "npm run check && npm run validate",
+    "test": "npm run check && npm run test:unit && npm run validate",
     "balance": "node tools/balance.js 60",
     "release:prepare": "npm run build && npm run sync:android && npm run validate"
   }

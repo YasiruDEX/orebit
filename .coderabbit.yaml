@@ -1,0 +1,27 @@
+# yaml-language-server: $schema=https://coderabbit.ai/integrations/schema.v2.json
+language: en-US
+inheritance: false
+reviews:
+  profile: chill
+  auto_review:
+    enabled: true
+    drafts: false
+    base_branches:
+      - "^main$"
+  path_filters:
+    - "!dist/**"
+    - "!android/app/src/main/assets/game/**"
+    - "!android/.gradle/**"
+    - "!android/app/build/**"
+  path_instructions:
+    - path: "www/**/*.js"
+      instructions: |
+        Review gameplay changes for deterministic state updates, input handling, save compatibility, and safe DOM or storage access.
+    - path: "tools/**/*.js"
+      instructions: |
+        Check build and release tooling for reproducibility, clear failures, and protection against writing stale generated assets.
+    - path: "android/**/*.gradle"
+      instructions: |
+        Check dependency and build changes for reproducible versions, secure release behavior, and compatibility with the web asset sync step.
+chat:
+  auto_reply: true

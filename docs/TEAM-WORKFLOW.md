@@ -12,7 +12,7 @@
 - Keep commits focused and use one short sentence for each commit message.
 - Open a pull request for every change. The repository administrator must disable direct
   pushes to `main` through GitHub branch protection.
-- Require at least one CODEOWNER review and passing Web checks plus Android debug build checks.
+- Require at least one approving review and passing Web checks plus Android debug build checks.
 - Include test output, manual QA notes, and screenshots or recordings for user-visible changes.
 - Keep generated outputs synchronized. Run `npm run release:prepare` before opening the PR.
 
@@ -47,11 +47,11 @@ differs from the output of `npm run release:prepare`.
 - Android, build, and release changes need review from the platform owner.
 - Store, privacy, and monetization changes need review from the release owner.
 
-Until the team is assigned, the repository owner is the temporary CODEOWNER for each area.
+Until the team is assigned, the repository owner is the temporary CODEOWNERS contact for each area. CODEOWNERS routing is advisory while the repository has one owner.
 
 ## GitHub repository settings
 
-The repository administrator must require pull requests, one CODEOWNER approval, the Web
+The repository administrator must require pull requests, one approving review, the Web
 checks workflow, and the Android debug build workflow before merging to `main`. Disable
 force pushes and branch deletion. Keep the release workflow available only to trusted
 maintainers with access to signing secrets.

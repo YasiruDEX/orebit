@@ -25,6 +25,10 @@ android {
     namespace = "com.orebit.app"
     compileSdk = 35
 
+    buildFeatures {
+        buildConfig = true
+    }
+
     defaultConfig {
         applicationId = "com.orebit.app"
         minSdk = 26
@@ -55,7 +59,8 @@ android {
                 check(!releaseStorePassword.isNullOrBlank()) { "RELEASE_STORE_PASSWORD must be supplied for a release build." }
                 check(!releaseKeyAlias.isNullOrBlank()) { "RELEASE_KEY_ALIAS must be supplied for a release build." }
                 check(!releaseKeyPassword.isNullOrBlank()) { "RELEASE_KEY_PASSWORD must be supplied for a release build." }
-                val storeFile = rootProject.file(releaseStorePath!!)
+                val storePath = releaseStorePath ?: error("RELEASE_STORE_FILE must be supplied for a release build.")
+                val storeFile = rootProject.file(storePath)
                 check(storeFile.isFile) { "Release keystore does not exist at ${storeFile.absolutePath}." }
                 signingConfig = signingConfigs.create("release").apply {
                     this.storeFile = storeFile
@@ -70,6 +75,10 @@ android {
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
+    }
+
+    buildFeatures {
+        buildConfig = true
     }
 
     packaging {

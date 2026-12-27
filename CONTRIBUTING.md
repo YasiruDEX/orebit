@@ -31,7 +31,7 @@ audio, or the platform bridge.
 
 Pull requests need a clear problem statement, a concise implementation summary, test
 results, manual QA notes, and screenshots or recordings when the UI changes. At least one
-CODEOWNER must approve the change. Do not merge with failing or skipped required checks.
+At least one approving review is required. CODEOWNERS provide review routing, but a CODEOWNER approval is not required while the repository has one owner. Do not merge with failing or skipped required checks.
 
 ## Content and third-party materials
 
