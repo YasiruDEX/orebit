@@ -1,6 +1,6 @@
 # Orebit gameplay screenshots
 
-This directory contains the clean gameplay exports used for project documentation and store preparation.
+This directory contains the clean gameplay exports used for the README, project documentation, and store preparation.
 
 - `landscape/orebit-gameplay-01.png` shows the main drilling loop.
 - `landscape/orebit-drill-tools-02.png` shows the drill-tool loadout screen.
